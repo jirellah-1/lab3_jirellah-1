@@ -21,5 +21,5 @@ COL=${COL:-2}
 
 echo "Top 5 Most Active Users:"
 # skip header -> extract Username -> drop blanks -> sort -> count -> sort by count -> top 5
-tail -n +2 "$FILE" | cut -d',' -f"$COL" | tr -d '\r' | grep -v '^$' \
+tail -n +2 "$FILE" | grep -E "^[0-9]+," | cut -d',' -f"$COL" | tr -d '\r' | grep -v '^$' \
     | sort | uniq -c | sort -nr | head -n 5
